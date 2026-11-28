@@ -6,11 +6,8 @@
 
   boot = {
       loader = {
-          grub = {
+          systemd-boot = {
               enable = true;
-              useOSProber = true;
-              devices = [ "nodev" ];
-              efiSupport = true;
           };
           efi = {
               canTouchEfiVariables = true;
