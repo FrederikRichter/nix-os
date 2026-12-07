@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     nixvim = {
       url = "github:FrederikRichter/nixvim";
@@ -11,7 +10,7 @@
     };
   };
 
-  outputs = { nixpkgs, nixvim, nixos-hardware, ... }:
+  outputs = { nixpkgs, nixvim, ... }:
     let
       overlays = [
         nixvim.overlays.default
@@ -36,7 +35,6 @@
 
           specialArgs = {
             host = "nixos-battlestation";
-            inherit nixos-hardware;
           };
         };
 
@@ -54,7 +52,6 @@
 
           specialArgs = {
             host = "nixos-ideapad";
-            inherit nixos-hardware;
           };
         };
     };

@@ -1,4 +1,4 @@
-{ config, host, nixos-hardware, pkgs, lib, ... }:
+{ config, host, pkgs, lib, ... }:
 {
     # Boot
     boot.kernelParams = [ "amd_pstate=active" ];
