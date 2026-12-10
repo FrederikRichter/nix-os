@@ -84,6 +84,7 @@
 
     services.udev.packages = [
         pkgs.openocd
+        pkgs.saleae-logic-2
         (pkgs.writeTextDir "etc/udev/rules.d/60-atmega.rules" ''
             # Atmel-ICE (JTAG / ISP / debugWIRE / PDI)
             SUBSYSTEM=="usb", ATTR{idVendor}=="03eb", ATTR{idProduct}=="2140", MODE="0660", TAG+="uaccess"
