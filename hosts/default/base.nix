@@ -9,6 +9,9 @@
     boot = {
         supportedFilesystems = [ "ntfs" "nfs" ];
         kernelPackages = pkgs.linuxPackages_latest;
+        extraModprobeConfig = ''
+            options cfg80211 ieee80211_regdom=DE
+        '';
     };
 
     # Network Drive
