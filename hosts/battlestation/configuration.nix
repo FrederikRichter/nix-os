@@ -1,74 +1,18 @@
-{ config, host, pkgs, lib, ... }:
 {
+  imports = [
+    ./hardware-configuration.nix
+    ./nvidia.nix
+    ../../profiles/workstation.nix
+    ../../users/frederik.nix
+    ../../modules/workstation-firewall.nix
+    ../../modules/gaming.nix
+    ../../modules/waydroid.nix
+    ../../modules/storage.nix
+  ];
 
-  # Console keymap
-  console.keyMap = lib.mkDefault "us";
-
-  boot = {
-      loader = {
-          systemd-boot = {
-              enable = true;
-          };
-          efi = {
-              canTouchEfiVariables = true;
-          };
-          timeout = 5;
-      };
-  };
-
-    imports = [
-        ../default/base.nix
-        ../default/graphical.nix
-        ../default/gaming.nix
-        ./hardware-configuration.nix
-    ];
-
-
-    # Auto login on TTY1 (Hyprland is started by Home Manager via zsh)
-    services.getty.autologinUser = "frederik";
-
-    hardware.bluetooth.enable = lib.mkOverride 101 true;
-    
-
-    hardware.bluetooth.powerOnBoot = lib.mkOverride 101 true;
-
-
-    services.xserver.videoDrivers = [ "nvidia" ];
-    nixpkgs.config.nvidia.acceptLicense = true;
-
-    hardware = {
-        nvidia = {
-            open = true;   
-            # Modesetting is required.
-            modesetting.enable = true;
-            nvidiaSettings = true;
-            powerManagement.enable = true;
-            package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
-        };
-        graphics = {
-            enable = true;
-            extraPackages = [
-                pkgs.nvidia-vaapi-driver
-            ];
-        };
-    };
-
-    environment.variables = {
-        GBM_BACKEND = "nvidia-drm";
-        LIBVA_DRIVER_NAME = "nvidia";
-        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-        NVD_BACKEND = "direct";
-        # GSK_RENDERER = "ngl"; # HOTFIX
-        ENABLE_HDR_WSI = 1;
-        WEBKIT_DISABLE_COMPOSITING_MODE=1; # HOTFIX
-        MOZ_DISABLE_RDD_SANDBOX = "1"; # UNSAFE
-    };
-    
-# HDR fix
-    environment.systemPackages = [pkgs.vulkan-hdr-layer-kwin6 pkgs.libva-utils ];
-
-# Networking
-
-
-    system.stateVersion = "25.05";
+  # Home Manager starts Hyprland via zsh.
+  services.getty.autologinUser = "frederik";
+  personal.nfsShares."/media/shared" = "192.168.1.106:/srv/storage";
+  boot.loader.timeout = 5;
+  system.stateVersion = "25.05";
 }
