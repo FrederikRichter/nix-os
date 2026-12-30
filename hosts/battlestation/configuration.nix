@@ -3,13 +3,14 @@
     ./hardware-configuration.nix
     ../../modules/hardware/nvidia.nix
     ../../modules/graphics/hdr.nix
-    ../../modules/graphics/webkit-workaround.nix
     ../../profiles/workstation.nix
     ../../users/frederik.nix
     ../../modules/workstation-firewall.nix
     ../../modules/gaming.nix
     ../../modules/storage.nix
   ];
+
+  personal.tweaks.disableWebkitCompositing = true;
 
   # Home Manager starts Hyprland via zsh.
   services.getty.autologinUser = "frederik";

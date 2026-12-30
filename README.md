@@ -17,8 +17,12 @@ provides Linux 7.3.11. Check the kernel version when updating inputs.
   and state version. Generated hardware files stay with their device.
 - `modules/hardware/nvidia.nix` sets up the open NVIDIA driver and VA-API.
   Override the default driver with `hardware.nvidia.package` if needed.
-  HDR and the WebKit compositing workaround are separate imports in
-  `modules/graphics/`.
+  Import `modules/graphics/hdr.nix` for HDR support.
+- `modules/tweaks.nix` collects tuning and compatibility workarounds under
+  `personal.tweaks`. Common enables Nix download tuning. Workstation adds
+  low-latency audio and Bluetooth tuning. Only the Battlestation disables
+  WebKit compositing. Override any profile default in a host file, for
+  example with `personal.tweaks.lowLatencyAudio = false;`.
 - `modules/hardware/amd.nix` enables AMD microcode, active P-state control
   and graphics with 32-bit support. `modules/power/laptop.nix` handles
   power profiles, battery settings and lid behavior.

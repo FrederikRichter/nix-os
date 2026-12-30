@@ -1,5 +1,10 @@
 { pkgs, lib, ... }: {
   imports = [ ./common.nix ];
+  personal.tweaks = {
+    lowLatencyAudio = lib.mkDefault true;
+    bluetooth = lib.mkDefault true;
+  };
+
   console.keyMap = lib.mkDefault "us";
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -112,26 +117,10 @@
     pulse.enable = true;
   };
 
-  services.pipewire.extraConfig.pipewire."92-low-latency" = {
-    "context.properties" = {
-      "default.clock.rate" = 48000;
-      "default.clock.quantum" = 32;
-    };
-  };
-
   # Hardware
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
-    settings.General = {
-      Enable = "Source,Sink,Media,Socket";
-      ControllerMode = "bredr";
-
-      KernelExperimental = true;
-      Experimental = true;
-
-      FastConnectable = true;
-    };
   };
 
   # Security

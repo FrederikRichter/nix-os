@@ -1,4 +1,8 @@
+{ lib, ... }:
 {
+  imports = [ ../modules/tweaks.nix ];
+  personal.tweaks.nixDownloads = lib.mkDefault true;
+
   # Nix features
   nix.settings = {
     experimental-features = [
@@ -9,10 +13,6 @@
       "root"
       "@wheel"
     ];
-    http2 = false;
-    download-buffer-size = 134217728; # 128 MiB
-    max-substitution-jobs = 25;
-    http-connections = 50;
   };
 
   nix.gc = {
