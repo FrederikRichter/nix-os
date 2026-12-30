@@ -17,9 +17,6 @@
   boot = {
     supportedFilesystems = [ "ntfs" ];
     kernelPackages = pkgs.linuxPackages_7_3;
-    extraModprobeConfig = ''
-      options cfg80211 ieee80211_regdom=DE
-    '';
   };
   services.keyd = {
     enable = true;
