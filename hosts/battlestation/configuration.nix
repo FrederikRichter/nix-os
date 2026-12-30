@@ -6,7 +6,6 @@
     ../../users/frederik.nix
     ../../modules/workstation-firewall.nix
     ../../modules/gaming.nix
-    ../../modules/waydroid.nix
     ../../modules/storage.nix
   ];
 
