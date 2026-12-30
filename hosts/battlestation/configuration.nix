@@ -1,7 +1,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./nvidia.nix
+    ../../modules/hardware/nvidia.nix
+    ../../modules/graphics/hdr.nix
+    ../../modules/graphics/webkit-workaround.nix
     ../../profiles/workstation.nix
     ../../users/frederik.nix
     ../../modules/workstation-firewall.nix

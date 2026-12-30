@@ -14,7 +14,14 @@ provides Linux 7.3.11. Check the kernel version when updating inputs.
 - `flake.nix` maps each hostname to its entry point and applies the overlay.
   Each generated hardware file supplies its host platform.
 - `hosts/<device>/configuration.nix` selects imports, NFS exports, autologin
-  and state version. Device-specific driver and power settings live alongside it.
+  and state version. Generated hardware files stay with their device.
+- `modules/hardware/nvidia.nix` sets up the open NVIDIA driver and VA-API.
+  Override the default driver with `hardware.nvidia.package` if needed.
+  HDR and the WebKit compositing workaround are separate imports in
+  `modules/graphics/`.
+- `modules/hardware/amd.nix` enables AMD microcode, active P-state control
+  and graphics with 32-bit support. `modules/power/laptop.nix` handles
+  power profiles, battery settings and lid behavior.
 - `profiles/common.nix` sets Nix, garbage collection, time and locale.
   `profiles/workstation.nix` imports common and adds the kernel, EFI boot,
   networking, desktop services, tools and workstation access policy.
@@ -22,7 +29,7 @@ provides Linux 7.3.11. Check the kernel version when updating inputs.
   `modules/embedded-debug.nix` adds dialout and USB rules on the IdeaPad.
 - `modules/storage.nix` turns each local path in `personal.nfsShares` into
   an NFS automount. The IdeaPad has separate LAN and Tailscale paths.
-- Gaming, Waydroid and workstation firewall exceptions are explicit imports.
+- Gaming and workstation firewall exceptions are explicit imports.
   Review the Steam and game ports in `modules/gaming.nix` and the additional
   ports and reverse-path setting in `modules/workstation-firewall.nix`
   before reusing them on another network.

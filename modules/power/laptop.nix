@@ -1,6 +1,4 @@
 {
-  boot.kernelParams = [ "amd_pstate=active" ];
-  # POWER
   services.upower.enable = true;
   services.power-profiles-daemon.enable = false;
   powerManagement = {

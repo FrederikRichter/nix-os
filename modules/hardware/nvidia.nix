@@ -1,4 +1,10 @@
-{ config, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   services.xserver.videoDrivers = [ "nvidia" ];
   nixpkgs.config.nvidia.acceptLicense = true;
 
@@ -9,7 +15,7 @@
       modesetting.enable = true;
       nvidiaSettings = true;
       powerManagement.enable = true;
-      package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
+      package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
     };
     graphics = {
       enable = true;
@@ -24,14 +30,7 @@
     LIBVA_DRIVER_NAME = "nvidia";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     NVD_BACKEND = "direct";
-    # GSK_RENDERER = "ngl"; # HOTFIX
-    ENABLE_HDR_WSI = 1;
-    WEBKIT_DISABLE_COMPOSITING_MODE = 1; # HOTFIX
   };
 
-  # HDR fix
-  environment.systemPackages = [
-    pkgs.vulkan-hdr-layer-kwin6
-    pkgs.libva-utils
-  ];
+  environment.systemPackages = [ pkgs.libva-utils ];
 }
